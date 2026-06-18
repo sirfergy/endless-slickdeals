@@ -59,7 +59,14 @@ class EndlessSlickdeals {
       });
       
       if (!response.ok) {
-        throw new Error('Failed to fetch deals');
+        let serverMessage = '';
+        try {
+          const errData = await response.json();
+          serverMessage = errData.message || errData.error || '';
+        } catch (e) {
+          // non-JSON error body; ignore
+        }
+        throw new Error(serverMessage || `Failed to fetch deals (HTTP ${response.status})`);
       }
       
       const data = await response.json();
@@ -74,6 +81,12 @@ class EndlessSlickdeals {
       
     } catch (error) {
       console.error('Error loading deals:', error);
+      const msgEl = document.getElementById('error-message');
+      if (msgEl) {
+        msgEl.textContent = error && error.message
+          ? error.message
+          : 'Failed to load deals. Please try again later.';
+      }
       this.errorElement.style.display = 'block';
     } finally {
       this.isLoading = false;

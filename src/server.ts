@@ -68,9 +68,23 @@ app.get('/api/deals', async (req: Request, res: Response) => {
     console.error('Error in /api/deals:', error);
     res.status(500).json({ 
       error: 'Failed to fetch deals',
-      message: error instanceof Error ? error.message : 'Unknown error'
+      message: error instanceof Error ? error.message : 'Unknown error',
+      hint: 'Open /api/diagnostics to see what Slickdeals returned to this server.'
     });
   }
+});
+
+// Diagnostics endpoint: reports exactly what the scraper sees (HTTP status,
+// bytes, rows matched, Cloudflare challenge/block detection) without throwing.
+// Hit this from the host's browser to tell a Cloudflare block apart from a
+// network/DNS problem or a markup change.
+app.get('/api/diagnostics', async (req: Request, res: Response) => {
+  const page = parseInt(req.query.page as string) || 1;
+  if (USE_MOCK) {
+    return res.json({ mode: 'mock', note: 'USE_MOCK=true — the live scraper is not in use.' });
+  }
+  const diagnostics = await scraperService.fetchDiagnostics(page);
+  res.json(diagnostics);
 });
 
 // Health check endpoint

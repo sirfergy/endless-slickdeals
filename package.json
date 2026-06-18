@@ -1,6 +1,6 @@
 {
   "name": "endless-slickdeals",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Endless scrolling viewer for Slickdeals.net deals",
   "main": "src/server.ts",
   "scripts": {
@@ -13,7 +13,13 @@
     "type": "git",
     "url": "git+https://github.com/sirfergy/endless-slickdeals.git"
   },
-  "keywords": ["slickdeals", "deals", "scraper", "endless-scroll", "typescript"],
+  "keywords": [
+    "slickdeals",
+    "deals",
+    "scraper",
+    "endless-scroll",
+    "typescript"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
